@@ -1,0 +1,24 @@
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+
+export default function Modal({ children, open, onClose, className = "" }) {
+  const dialog = useRef();
+
+  useEffect(() => {
+    if (open) {
+      dialog.current.showModal();
+    } else {
+      dialog.current.close();
+    }
+  }, [open]);
+
+  return createPortal(
+    <dialog ref={dialog} className={`modal ${className}`} onClose={onClose}>
+      <div className="modal-content">
+        <button className="close">&times;</button>
+        {children}
+      </div>
+    </dialog>,
+    document.getElementById("modal")
+  );
+}
